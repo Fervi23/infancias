@@ -79,6 +79,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .cols div{border-left:3px solid var(--gold);padding:6px 12px;background:var(--bg);border-radius:0 8px 8px 0;font-size:15.5px}
 .cols b{display:block;color:var(--taupe);font-family:Merriweather,serif;font-size:14px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px 0 26px}
+.chips button{min-height:44px;padding:8px 18px;border-radius:99px;border:1.5px solid var(--taupe);background:var(--bg);color:var(--taupe);font:600 15.5px "Source Sans 3",sans-serif;cursor:pointer}
+.chips button[aria-selected=true]{background:var(--taupe);color:#fff}
+.pon{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:24px}
+.pon-h{background:var(--dark);color:#fff;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.pon-h h3{font-style:italic;font-size:clamp(21px,2.6vw,26px)}
+.pon-h span{color:var(--gold);font-weight:600}
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.cell{padding:20px 24px;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+.cell h4{margin:0 0 8px;font:700 15px Merriweather,serif;color:var(--taupe)}
+.cell p,.cell li{font-size:15.5px;margin:0 0 8px}
+.cell ul,.cell ol{margin:0;padding-left:20px}
+.cell.refl{background:color-mix(in srgb,var(--gold) 10%,var(--bg))}
 /* ruta */
 .path{position:relative;display:grid;gap:22px;padding-left:46px}
 .path::before{content:"";position:absolute;left:17px;top:10px;bottom:10px;border-left:3px dashed var(--line)}
@@ -154,6 +167,7 @@ footer b{color:#fff;font-family:Merriweather,serif}
           <h3>Diana Yibeth Vanegas Beltrán</h3>
           <span class="role">Dinamizadora del proceso</span>
           <p>Estudiante de Licenciatura en Educación Infantil de la Universidad Nacional Abierta y a Distancia (UNAD). Participa en el desarrollo de las actividades académicas y promueve la organización y participación del equipo durante el trabajo colaborativo.</p>
+          <p class="mail">Correo: <a href="mailto:vanegasdiana347@gmail.com">vanegasdiana347@gmail.com</a></p>
         </div>
       </article>
       <article class="member">
@@ -162,6 +176,7 @@ footer b{color:#fff;font-family:Merriweather,serif}
           <h3>Ilse Quintero Gómez</h3>
           <span class="role">Evaluadora</span>
           <p>Estudiante de Licenciatura en Educación Infantil de la Universidad Nacional Abierta y a Distancia (UNAD). Se caracteriza por su interés en continuar aprendiendo y alcanzar sus metas personales y académicas.</p>
+          <p class="mail">Correo: <a href="mailto:ilsegomezq@gmail.com">ilsegomezq@gmail.com</a></p>
         </div>
       </article>
       <article class="member">
@@ -170,6 +185,7 @@ footer b{color:#fff;font-family:Merriweather,serif}
           <h3>Brigith Paola Pineda</h3>
           <span class="role">Utilera</span>
           <p>Estudiante de Licenciatura en Educación Infantil de la Universidad Nacional Abierta y a Distancia (UNAD). Participa en el desarrollo de las actividades propuestas y contribuye al trabajo colaborativo del grupo.</p>
+          <p class="mail">Correo: <a href="mailto:bripaola2909@gmail.com">bripaola2909@gmail.com</a></p>
         </div>
       </article>
     </div>
@@ -183,17 +199,12 @@ footer b{color:#fff;font-family:Merriweather,serif}
     <div class="narrow">
       <p class="lead"><strong>En este apartado presentamos el análisis del segundo simposio internacional «Infancias diversas y políticas públicas».</strong></p>
       <p>A partir del video con los enfoques de Guatemala, España, Argentina, México y Colombia, analizamos la mirada de cada ponente sobre la infancia, las políticas de su país y los desafíos, articulando todo con la Convención sobre los Derechos del Niño (1989).</p>
-      <p>La matriz organiza el análisis de cada ponente en estas categorías:</p>
-      <div class="cols">
-        <div><b>1</b>Ponente y nacionalidad</div>
-        <div><b>2</b>Enfoque sobre la infancia</div>
-        <div><b>3</b>Políticas o programas relevantes</div>
-        <div><b>4</b>Desafíos identificados</div>
-        <div><b>5</b>Aportes innovadores</div>
-        <div><b>6</b>Reflexión personal</div>
-      </div>
+      <p>Elige un país para ver el análisis de cada ponente: su enfoque sobre la infancia, las políticas o programas relevantes, los desafíos identificados, los aportes innovadores y nuestra reflexión personal.</p>
+    </div>
+    <div class="wrap">
+      <div class="chips" role="tablist" aria-label="Ponentes por país" id="chips"></div>
+      <div id="mx"></div>
       <div class="cta">
-        <a class="btn" href="https://pdfhost.io/v/cnQMfxUPgs_Matriz-Cuadro__1_" target="_blank" rel="noopener">Ver la matriz completa (PDF)</a>
         <a class="btn ghost" href="#ruta">Ir a nuestra ruta →</a>
       </div>
     </div>
@@ -267,6 +278,48 @@ footer b{color:#fff;font-family:Merriweather,serif}
   };
   window.addEventListener('hashchange',show);
   show();
+  const L=['Enfoque sobre la infancia','Políticas o programas relevantes','Desafíos identificados','Aportes innovadores','Reflexión personal'];
+  const M=[
+  {id:'gt',pais:'Guatemala',nom:'Sandra León',c:[
+   '<p>Sandra León plantea que las políticas para la primera infancia deben hacerse pensando en cómo funciona el cerebro. Desde la gestación hasta los 6 años es cuando más se forma el cerebro, y eso es lo que después permite a los niños aprender bien, estar bien emocionalmente y adaptarse a los demás. Por eso habla de neurogénesis, de plasticidad y de momentos clave que no se pueden perder.</p><p>No es que en Guatemala no haya políticas, sino que hace falta que tengan en cuenta lo que dice la ciencia: que no se queden solo en dar ayudas, sino que piensen de verdad en la nutrición, el cariño, el apego y un entorno seguro, porque eso es lo que hace que el cerebro se desarrolle bien. Para ella eso es justicia: todos los niños, sean del campo o de la ciudad, merecen que se les cuide el cerebro desde el inicio.</p>',
+   '<p>Menciona cuatro políticas que protegen a los niños:</p><ol><li><strong>Política de Desarrollo Integral de la Primera Infancia (2024–2044):</strong> cuidar al niño desde la gestación hasta los 6 años en salud, nutrición y educación.</li><li><strong>Ley PINA</strong>, de Protección Integral de la Niñez y Adolescencia (2017–2032): la ley grande que defiende los derechos de los niños.</li><li><strong>Política de Protección a la Vida y a la Familia (2021–2032):</strong> busca cuidar a la familia y a la mamá desde el embarazo.</li><li><strong>Gran Cruzada Nacional por la Nutrición:</strong> busca bajar la desnutrición infantil.</li></ol><p>También menciona programas que se ven en los territorios, como los Hogares Comunitarios y los Centros de Atención Integral de la SOSEP y de Bienestar Social, donde atienden a los niños más pequeños durante el día.</p>',
+   '<ul><li>Las políticas existen, pero están sueltas, cada una por su lado, y no se articulan entre ellas.</li><li>Casi no usan lo que dice la ciencia del cerebro para diseñarlas.</li><li>No hay indicadores claros para medir si están funcionando.</li><li>Casi la mitad de los niños menores de 5 años (46,5 %) tiene desnutrición crónica, y de enero a octubre de 2025 ya iban más de 19.828 niños con desnutrición aguda.</li><li>Cuando un niño es víctima de violencia, el exceso de trámites lo revictimiza.</li><li>En las escuelas, a cualquier niño inquieto se le etiqueta con TDAH sin una buena evaluación.</li><li>Hay niñas de 14 años que quedan embarazadas y eso ni siquiera queda bien registrado.</li></ul>',
+   '<p>Lo que más nos llamó la atención es la propuesta de <strong>infancias libres de etiquetas</strong>, porque hoy en las escuelas es muy fácil decir que un niño tiene TDAH solo porque no se queda quieto.</p><p>Propone crear un comité con las universidades, los neuropsicólogos, el MINEDUC y Salud, para que trabajen juntos y lo que se investiga en la universidad llegue de verdad a las políticas. También propone usar instrumentos como el ASQ-3 para ver cómo va el desarrollo del niño: no solo si está bien de peso, sino si va cumpliendo con lo esperado para su edad.</p>',
+   '<p>Nos enseña que no basta con tener leyes: las políticas deben basarse en cómo funciona el cerebro del niño. Como futura maestra, no debo etiquetar a un niño inquieto como enfermo; debo entender su desarrollo, su nutrición y su apego, como lo pide la Convención de 1989: interés superior y derecho al desarrollo integral.</p>']},
+  {id:'es',pais:'España',nom:'Margrieth Nazarith',c:[
+   '<p><strong>Implementación y evaluación de las políticas y programas de primera infancia en América Latina. Desafíos de Guatemala.</strong></p><p>La primera infancia es un periodo esencial para hacer realidad los derechos de los niños, y debe ser parte esencial de las políticas y programas públicos. Su implementación debe reconocer no solo los tratados internacionales, sino también los principios que se deben traducir en bienestar para ellos.</p>',
+   '<p>La primera infancia representa el corazón del desarrollo social. En América Latina, más de 30 millones de niños y niñas entre 0 y 4 años viven realidades diversas que exigen respuestas diferenciadas. Guatemala, con más del 11 % de su población en esta etapa, enfrenta el reto de garantizar entornos protectores, equitativos y sostenibles.</p>',
+   '<p>La evaluación de los programas y políticas de primera infancia se entiende como un proceso que permite analizar la efectividad de las intervenciones públicas y de otros actores para asegurar el desarrollo integral.</p><p>Implica observar, usar herramientas estandarizadas y recopilar datos para medir el progreso del niño en áreas como el lenguaje, las habilidades motoras, el desarrollo social y emocional, y la cognición.</p>',
+   '<ul><li><strong>Seguridad física:</strong> evitar riesgos, garantizar higiene y accesibilidad.</li><li><strong>Seguridad emocional:</strong> vínculos afectivos, rutinas estables y respeto por la individualidad.</li><li><strong>Estimulación integral:</strong> materiales diversos, juego libre, contacto con la naturaleza y expresión artística.</li><li><strong>Participación activa:</strong> los niños como protagonistas y los cuidadores como facilitadores.</li></ul>',
+   '<p>Reconocer las infancias es fundamental en la educación infantil, porque cada niño y niña es único: tiene diferentes formas de aprender, pensar, sentir y expresarse. Como futuros educadores, debemos comprender que todos tienen una historia, una cultura, unas necesidades y unas capacidades que merecen respeto y valoración.</p><p>Nuestra responsabilidad como educadores es construir espacios seguros y enriquecedores, donde cada infancia sea reconocida, protegida y valorada, porque todos los niños y niñas tienen derecho a crecer, aprender y disfrutar de una educación digna y de calidad.</p>']},
+  {id:'ar',pais:'Argentina',nom:'Adriana Orellana y Mariana Gild',c:[
+   '<p>Plantean la educación inicial con identidad propia y abordan la infancia desde su trayectoria histórica y educativa. Destacan la expansión de la educación básica y del nivel inicial en los últimos quince a veinte años en Argentina y Latinoamérica, así como la tensión histórica entre cuidado y enseñanza (incluida la figura de la «madre maestra»), desde una mirada de la educación como derecho social garantizado por el Estado.</p>',
+   '<p>Recorren el marco normativo y de políticas educativas de Argentina: desde antecedentes del siglo XIX (ligados a prácticas benéficas y a referentes como Sarmiento, Juana Manso y Sara Eccleston) hasta la Ley Federal de Educación, la Ley de Educación Nacional y la <strong>Ley 27.045 (2014)</strong>, que estableció la obligatoriedad de la sala de 4 años e impulsó la universalización desde los 3 años, en un país federal con gran peso poblacional y escolar en la provincia de Buenos Aires.</p>',
+   '<ul><li>La tendencia a «primarizar» el nivel inicial: la presión para que los niños lleguen a primer grado leyendo y escribiendo.</li><li>La falta de diálogo y articulación entre grados o niveles, donde se suele culpar al grado anterior por lo no logrado.</li><li>Los cambios políticos que afectan la continuidad de las políticas educativas.</li><li>El reto de universalizar con calidad en todo el territorio.</li></ul>',
+   '<ul><li>Defender el sentido propio de la educación inicial sin adelantar de forma forzada las rutinas de alfabetización.</li><li>Fortalecer la comunicación entre docentes de distintos niveles para lograr un tránsito armónico.</li><li>Ofrecer espacios de acogida y acompañamiento donde se conozca a cada niño y niña más allá de si ya cumplió ciertos logros formales.</li></ul>',
+   '<p>La intervención de Mariana Gild invita a sostener el equilibrio entre cuidado y enseñanza como parte del derecho a la educación de la primera infancia, en sintonía con la Convención sobre los Derechos del Niño (1989). Como futuras licenciadas en Educación Infantil, nos convoca a cuidar los tiempos propios de cada niño y niña, favorecer tránsitos educativos respetuosos y defender políticas públicas estables y de calidad.</p>']},
+  {id:'mx',pais:'México',nom:'Martín Plascencia',c:[
+   '<p>Plantea una mirada de las infancias diversas y contemporáneas, reconociendo que los niños y niñas viven experiencias diferentes según sus contextos sociales, culturales y familiares. Destaca la importancia de su autonomía, pero también de las relaciones de dependencia e interdependencia con los adultos y la comunidad.</p>',
+   '<p>Menciona la <strong>Nueva Escuela Mexicana</strong> como una propuesta que busca integrar los derechos humanos y la igualdad sustantiva en la educación inicial. También aborda la importancia de que las políticas educativas reconozcan la diversidad cultural y las diferentes experiencias de las infancias en un mundo globalizado.</p>',
+   '<p>Señala la influencia de la globalización en las experiencias infantiles, las relaciones desiguales entre adultos y niños, y las dificultades para reconocer sus propias voces. En su investigación identifica tres retos:</p><ol><li>Superar la mirada vertical sobre la niñez.</li><li>Implementar enfoques horizontales.</li><li>Fortalecer la interculturalidad para comprender las diferentes infancias.</li></ol>',
+   '<p>Propone fortalecer la autonomía y la interdependencia mediante el juego y las relaciones sociales, respetando las necesidades individuales y colectivas de los niños. También destaca la importancia de investigar con enfoques horizontales, donde los niños sean reconocidos como participantes activos, y de incorporar la interculturalidad para comprender sus diferentes realidades.</p>',
+   '<p>Su intervención nos permite comprender que no existe una sola manera de vivir la infancia, porque cada niño y niña crece en contextos diferentes. Como futura licenciada en Educación Infantil, considero importante respetar sus diferencias, fomentar su autonomía, enseñarles a relacionarse con los demás y, sobre todo, escucharlos y permitir que participen en su propio aprendizaje.</p>']},
+  {id:'co',pais:'Colombia',nom:'Olga Vásquez',c:[
+   '<p>Plantea una mirada de la infancia como <strong>sujeto de derechos</strong>, no como un grupo vulnerable que solo necesita asistencia. Resalta que niños y niñas tienen voz, opiniones y capacidad de participar en las decisiones que les afectan, por lo que las acciones deben centrarse en el interés superior del niño.</p>',
+   '<p>Menciona programas del ICBF, rutas de atención a la primera infancia, comedores escolares, estrategias de protección contra la violencia y espacios de participación infantil. Reconoce que el Estado cuenta con marcos normativos como la Convención sobre los Derechos del Niño, la Ley de Primera Infancia y las rutas integrales de atención.</p>',
+   '<ul><li>Poca articulación entre instituciones (ICBF, educación, salud, familia).</li><li>Subregistro de casos de violencia y detección tardía.</li><li>Dificultad para escuchar realmente a los niños y niñas.</li><li>Brechas entre la zona urbana y la rural.</li><li>Falta de continuidad en los programas cuando cambian las administraciones.</li></ul>',
+   '<p>Propone escuchar directamente a la infancia, crear espacios reales de participación, involucrar a las familias y comunidades, y no diseñar programas solo desde los escritorios. También sugiere articular educación, salud y protección para generar respuestas integrales, no acciones separadas.</p>',
+   '<p>Su reflexión nos invita a entender que garantizar los derechos de la infancia no es solo entregar ayudas, sino transformar la forma en que la sociedad ve a los niños y niñas: reconocerlos como personas capaces, escucharlos, involucrar a las comunidades y lograr que las políticas sean estables y no dependan de los gobiernos de turno.</p>']}
+  ];
+  const card=p=>`<article class="pon" id="p-${p.id}"><div class="pon-h"><h3>${p.nom}</h3><span>${p.pais}</span></div><div class="grid5">${p.c.map((t,i)=>`<div class="cell${i===4?' refl':''}"><h4>${L[i]}</h4>${t}</div>`).join('')}</div></article>`;
+  const chips=document.getElementById('chips'),mx=document.getElementById('mx');
+  chips.innerHTML=[{id:'all',pais:'Todos'}].concat(M).map(p=>`<button role="tab" data-id="${p.id}" aria-selected="false">${p.pais}</button>`).join('');
+  const pick=id=>{
+    mx.innerHTML=(id==='all'?M:M.filter(p=>p.id===id)).map(card).join('');
+    for(const b of chips.children)b.setAttribute('aria-selected',b.dataset.id===id);
+  };
+  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)});
+  pick('gt');
   const lb=document.getElementById('lb');
   const close=()=>lb.classList.remove('on');
   document.getElementById('openInfo').addEventListener('click',()=>{lb.classList.add('on');lb.scrollTop=0});
